@@ -5,36 +5,36 @@ var messageCounter = document.getElementById("messageCounter");
 var rules = {
     name: function (value) {
         if (value.length < 2) {
-            return "Enter your name, at least 2 characters.";
+            return "Введите имя, не меньше двух букв.";
         }
         if (/\d/.test(value)) {
-            return "The name should not contain digits.";
+            return "В имени не должно быть цифр.";
         }
         return "";
     },
     email: function (value) {
         if (value === "") {
-            return "Enter your email.";
+            return "Введите почту.";
         }
-        return validEmail(value) ? "" : "This email looks incorrect.";
+        return validEmail(value) ? "" : "Почта указана с ошибкой.";
     },
     phone: function (value) {
         if (value === "") {
             return "";
         }
-        return /^\+?[\d\s()-]{7,18}$/.test(value) ? "" : "Use digits, spaces and + only.";
+        return /^\+?[\d\s()-]{7,18}$/.test(value) ? "" : "Допустимы цифры, пробелы, скобки, дефис и плюс.";
     },
     topic: function (value) {
-        return value === "" ? "Choose a topic." : "";
+        return value === "" ? "Выберите тему." : "";
     },
     message: function (value) {
         if (value.length < 10) {
-            return "Write at least 10 characters.";
+            return "Напишите хотя бы 10 символов.";
         }
         return "";
     },
     agree: function (value, field) {
-        return field.checked ? "" : "You need to agree to continue.";
+        return field.checked ? "" : "Нужно согласие на обработку данных.";
     }
 };
 
@@ -85,7 +85,7 @@ contactForm.addEventListener("submit", function (event) {
     }
 
     var userName = contactForm.elements.name.value.trim();
-    openModal("Message sent", "<p>Thank you, " + userName + "! We will answer to your email within one working day.</p>");
+    openModal("Сообщение отправлено", "<p>Спасибо, " + userName + ". Ответим на почту в течение рабочего дня.</p>");
     contactForm.reset();
     messageCounter.textContent = "0 / 300";
     contactForm.querySelectorAll(".is-valid, .is-invalid").forEach(function (field) {

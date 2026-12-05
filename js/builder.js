@@ -12,11 +12,11 @@ var savedList = document.getElementById("savedList");
 var savedEmpty = document.getElementById("savedEmpty");
 var clearButton = document.getElementById("clearSaved");
 
-var sizeNames = { S: "Small", M: "Medium", L: "Large" };
+var sizeNames = { S: "Малый", M: "Средний", L: "Большой" };
 var sizeLevel = { S: 125, M: 105, L: 85 };
-var baseColors = { Espresso: "#2e1a0e", Americano: "#4a2c1a", Latte: "#b98b5e", Cappuccino: "#a87750" };
-var milkColors = { Regular: "#b98b5e", Oat: "#c49a63", Almond: "#b8916c" };
-var syrupColors = { Vanilla: "#f3e2b3", Caramel: "#c8761f", Hazelnut: "#8a5a3a" };
+var baseColors = { "Эспрессо": "#2e1a0e", "Американо": "#4a2c1a", "Латте": "#b98b5e", "Капучино": "#a87750" };
+var milkColors = { "Обычное": "#b98b5e", "Овсяное": "#c49a63", "Миндальное": "#b8916c" };
+var syrupColors = { "Ваниль": "#f3e2b3", "Карамель": "#c8761f", "Фундук": "#8a5a3a" };
 
 function getChoice(name) {
     var input = form.querySelector('input[name="' + name + '"]:checked');
@@ -43,18 +43,18 @@ function calcPrice() {
 }
 
 function describe(recipe) {
-    var parts = [sizeNames[recipe.size] + " " + recipe.base];
-    if (recipe.milk !== "No milk") {
-        parts.push(recipe.milk.toLowerCase() + " milk");
+    var parts = [recipe.base + ", " + sizeNames[recipe.size].toLowerCase()];
+    if (recipe.milk !== "Без молока") {
+        parts.push("молоко: " + recipe.milk.toLowerCase());
     }
-    if (recipe.syrup !== "None") {
-        parts.push(recipe.syrup.toLowerCase() + " syrup");
+    if (recipe.syrup !== "Без сиропа") {
+        parts.push("сироп: " + recipe.syrup.toLowerCase());
     }
     if (recipe.shot) {
-        parts.push("extra shot");
+        parts.push("доп. шот");
     }
     if (recipe.sugar > 0) {
-        parts.push(recipe.sugar + " sugar");
+        parts.push("сахар: " + recipe.sugar);
     }
     return parts.join(", ");
 }
@@ -62,11 +62,11 @@ function describe(recipe) {
 function drawCup(recipe) {
     var top = sizeLevel[recipe.size];
     var color = baseColors[recipe.base];
-    var withMilkBase = recipe.base === "Latte" || recipe.base === "Cappuccino";
+    var withMilkBase = recipe.base === "Латте" || recipe.base === "Капучино";
 
     if (withMilkBase) {
-        color = recipe.milk === "No milk" ? "#4a2c1a" : milkColors[recipe.milk];
-    } else if (recipe.milk !== "No milk") {
+        color = recipe.milk === "Без молока" ? "#4a2c1a" : milkColors[recipe.milk];
+    } else if (recipe.milk !== "Без молока") {
         color = "#7a4a2b";
     }
 
@@ -79,16 +79,16 @@ function drawCup(recipe) {
     liquid.setAttribute("fill", color);
 
     var foamHeight = 0;
-    if (recipe.milk !== "No milk" && recipe.base === "Latte") {
+    if (recipe.milk !== "Без молока" && recipe.base === "Латте") {
         foamHeight = 8;
     }
-    if (recipe.milk !== "No milk" && recipe.base === "Cappuccino") {
+    if (recipe.milk !== "Без молока" && recipe.base === "Капучино") {
         foamHeight = 22;
     }
     foam.setAttribute("y", top);
     foam.setAttribute("height", foamHeight);
 
-    if (recipe.syrup === "None") {
+    if (recipe.syrup === "Без сиропа") {
         syrupShape.setAttribute("rx", 0);
         syrupShape.setAttribute("ry", 0);
     } else {
@@ -104,7 +104,7 @@ function update() {
     var recipe = readRecipe();
     sugarOutput.textContent = recipe.sugar;
     resultName.textContent = describe(recipe);
-    resultPrice.textContent = "$" + calcPrice().toFixed(2);
+    resultPrice.textContent = formatPrice(calcPrice());
     drawCup(recipe);
 }
 
@@ -122,10 +122,10 @@ function renderSaved() {
         var li = document.createElement("li");
         li.className = "saved__item";
         li.innerHTML = '<span class="saved__title">' + describe(item.recipe) + '</span>' +
-            '<span class="saved__text">$' + item.price.toFixed(2) + '</span>' +
+            '<span class="saved__text">' + formatPrice(item.price) + '</span>' +
             '<span class="saved__buttons">' +
-            '<button class="button button--small" type="button" data-action="load" data-index="' + index + '">Load</button>' +
-            '<button class="button button--small button--ghost" type="button" data-action="delete" data-index="' + index + '">Delete</button>' +
+            '<button class="button button--small" type="button" data-action="load" data-index="' + index + '">Загрузить</button>' +
+            '<button class="button button--small button--ghost" type="button" data-action="delete" data-index="' + index + '">Удалить</button>' +
             '</span>';
         savedList.appendChild(li);
     });
@@ -145,8 +145,8 @@ form.addEventListener("input", update);
 form.addEventListener("submit", function (event) {
     event.preventDefault();
     var recipe = readRecipe();
-    var html = "<p>" + describe(recipe) + "</p><p>Total: $" + calcPrice().toFixed(2) + "</p><p>Your cup will be ready in about ten minutes.</p>";
-    openModal("Order accepted", html);
+    var html = "<p>" + describe(recipe) + "</p><p>Итого: " + formatPrice(calcPrice()) + "</p><p>Чашка будет готова минут через десять.</p>";
+    openModal("Заказ принят", html);
 });
 
 saveButton.addEventListener("click", function () {

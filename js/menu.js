@@ -15,7 +15,7 @@ function applyFilter(type) {
             card.classList.add("is-appearing");
         }
     });
-    count.textContent = "Showing " + shown + " of " + cards.length + " drinks";
+    count.textContent = "Показано напитков: " + shown + " из " + cards.length;
 }
 
 filters.addEventListener("click", function (event) {
@@ -36,10 +36,10 @@ menuCards.addEventListener("click", function (event) {
         return;
     }
     var card = button.closest(".card");
-    var html = "<p>" + card.dataset.name + " is added to your order.</p>" +
-        "<p>Price: $" + Number(card.dataset.price).toFixed(2) + "</p>" +
-        "<p>Pick up at the bar in about ten minutes.</p>";
-    openModal("Order accepted", html);
+    var html = "<p>" + card.dataset.name + " добавлен в заказ.</p>" +
+        "<p>Цена: " + formatPrice(Number(card.dataset.price)) + "</p>" +
+        "<p>Заказ будет готов минут через десять.</p>";
+    openModal("Заказ принят", html);
 });
 
 applyFilter("all");

@@ -11,7 +11,7 @@ for (var i = 0; i < slides.length; i++) {
     var dot = document.createElement("button");
     dot.type = "button";
     dot.className = "slider__dot";
-    dot.setAttribute("aria-label", "Review " + (i + 1));
+    dot.setAttribute("aria-label", "Отзыв " + (i + 1));
     dot.dataset.index = i;
     dotsBox.appendChild(dot);
 }

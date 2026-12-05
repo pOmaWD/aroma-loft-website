@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="ru" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Aroma Loft is a small roastery and coffee bar. Browse the menu and create your own cup.">
-    <title>Coffee roastery and bar | Aroma Loft</title>
+    <meta name="description" content="pOma Bean: кофейня в Павлодаре. Меню, конструктор напитка и контакты.">
+    <title>Кофейня в Павлодаре | pOma Bean</title>
     <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="fonts/PlayfairDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/style.css">
@@ -16,22 +16,22 @@
 <body>
     <header class="header" id="top">
     <div class="container header__inner">
-        <a href="index.html" class="logo" aria-label="Aroma Loft, home"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="12" ry="17" transform="rotate(35 20 20)" fill="currentColor"/><path d="M12 31C17 24 23 16 28 9" stroke="var(--bg)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="logo__text">Aroma Loft</span></a>
-        <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html" class="logo" aria-label="pOma Bean, на главную"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="12" ry="17" transform="rotate(35 20 20)" fill="currentColor"/><path d="M12 31C17 24 23 16 28 9" stroke="var(--bg)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="logo__text">pOma Bean</span></a>
+        <nav class="nav" id="nav" aria-label="Основное меню">
             <ul class="nav__list">
-<li class="nav__item"><a href="index.html" class="nav__link nav__link--active">Home</a></li>
-<li class="nav__item"><a href="menu.html" class="nav__link">Menu</a></li>
-<li class="nav__item"><a href="builder.html" class="nav__link">Create Your Cup</a></li>
-<li class="nav__item"><a href="about.html" class="nav__link">About</a></li>
-<li class="nav__item"><a href="contacts.html" class="nav__link">Contacts</a></li>
+<li class="nav__item"><a href="index.html" class="nav__link nav__link--active">Главная</a></li>
+<li class="nav__item"><a href="menu.html" class="nav__link">Меню</a></li>
+<li class="nav__item"><a href="builder.html" class="nav__link">Конструктор</a></li>
+<li class="nav__item"><a href="gallery.html" class="nav__link">Галерея</a></li>
+<li class="nav__item"><a href="contacts.html" class="nav__link">Контакты</a></li>
             </ul>
         </nav>
         <div class="header__actions">
-            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme">
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Сменить тему">
                 <span class="theme-toggle__icon" aria-hidden="true"></span>
             </button>
-            <a href="builder.html" class="button button--small header__cta">Order</a>
-            <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+            <a href="builder.html" class="button button--small header__cta">Заказать</a>
+            <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -40,104 +40,86 @@
     <main>
 
 <section class="hero" id="hero">
-    <div class="hero__bg" id="heroBg"></div>
-    <div class="hero__beans" aria-hidden="true">
-        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
+    <div class="hero__bg"></div>
     <div class="container hero__inner">
         <div class="hero__content">
-            <p class="hero__pretitle">Small batch roastery</p>
-            <h1 class="hero__title" id="heroTitle" aria-label="Slow mornings, strong coffee">Slow mornings, strong coffee</h1>
-            <p class="hero__text">Freshly roasted beans, a quiet corner and a cup made exactly the way you like it. Build your own drink and pick it up in ten minutes.</p>
+            <p class="hero__pretitle">Кофейня в Павлодаре</p>
+            <h1 class="hero__title">Крепкий кофе для долгих вечеров</h1>
+            <p class="hero__text">Мы открыты с шести вечера до восьми утра. Выберите напиток из меню или соберите свой: размер, молоко и сироп решаете вы.</p>
             <div class="hero__buttons">
-                <a href="builder.html" class="button">Create your cup</a>
-                <a href="menu.html" class="button button--ghost">See the menu</a>
+                <a href="builder.html" class="button">Собрать свою чашку</a>
+                <a href="menu.html" class="button button--ghost">Смотреть меню</a>
             </div>
-        </div>
-        <div class="hero__steam" aria-hidden="true"><span></span><span></span><span></span></div>
-    </div>
-</section>
-
-<section class="section about-teaser">
-    <div class="container about-teaser__grid">
-        <div class="reveal reveal--left">
-            <h2 class="section__title">Coffee with a story</h2>
-            <p class="section__text">We started with one small roaster and a simple rule: nothing sits on the shelf for more than two weeks. Every blend is tasted by the whole team before it reaches the counter.</p>
-            <p class="section__text">Come for a quick espresso or stay for a long afternoon with a book. The loft is open every day.</p>
-            <a href="about.html" class="button">Learn more</a>
-        </div>
-        <div class="about-teaser__image reveal reveal--right">
-            <img src="images/aboutSection-bg.png" alt="Cup shape made of coffee beans" width="500" height="465" loading="lazy">
         </div>
     </div>
 </section>
 
 <section class="section section--alt">
     <div class="container">
-        <h2 class="section__title section__title--center reveal">Popular this week</h2>
-        <p class="section__text section__text--center reveal">Four drinks our guests order again and again.</p>
+        <h2 class="section__title section__title--center reveal">Часто заказывают</h2>
+        <p class="section__text section__text--center reveal">Четыре напитка, которые берут чаще остальных.</p>
         <div class="cards">
             <article class="card reveal">
-                <div class="card__image"><img src="images/product-cappuccino.jpg" alt="Cappuccino with latte art" width="280" height="222" loading="lazy"></div>
+                <div class="card__image"><img src="images/product-cappuccino.jpg" alt="Капучино с рисунком на пене" width="280" height="222" loading="lazy"></div>
                 <div class="card__body">
-                    <h3 class="card__title">Cappuccino</h3>
-                    <p class="card__text">Espresso, steamed milk and a thick cap of foam.</p>
-                    <p class="card__price">$4.50</p>
+                    <h3 class="card__title">Капучино</h3>
+                    <p class="card__text">Эспрессо, горячее молоко и плотная пенка.</p>
+                    <p class="card__price">1&nbsp;300&nbsp;&#8376;</p>
                 </div>
             </article>
             <article class="card reveal">
-                <div class="card__image"><img src="images/product-chaiLatte.jpg" alt="Chai latte in a glass" width="280" height="222" loading="lazy"></div>
+                <div class="card__image"><img src="images/product-chaiLatte.jpg" alt="Чай латте в стакане" width="280" height="222" loading="lazy"></div>
                 <div class="card__body">
-                    <h3 class="card__title">Chai Latte</h3>
-                    <p class="card__text">Spiced black tea with warm milk and cinnamon.</p>
-                    <p class="card__price">$4.80</p>
+                    <h3 class="card__title">Чай латте</h3>
+                    <p class="card__text">Чёрный чай со специями, молоком и корицей.</p>
+                    <p class="card__price">1&nbsp;400&nbsp;&#8376;</p>
                 </div>
             </article>
             <article class="card reveal">
-                <div class="card__image"><img src="images/product-macchiato.jpg" alt="Macchiato in a glass cup" width="280" height="222" loading="lazy"></div>
+                <div class="card__image"><img src="images/product-macchiato.jpg" alt="Макиато в стеклянной чашке" width="280" height="222" loading="lazy"></div>
                 <div class="card__body">
-                    <h3 class="card__title">Macchiato</h3>
-                    <p class="card__text">Strong espresso marked with a spoon of milk foam.</p>
-                    <p class="card__price">$3.90</p>
+                    <h3 class="card__title">Макиато</h3>
+                    <p class="card__text">Крепкий эспрессо с ложкой молочной пены.</p>
+                    <p class="card__price">1&nbsp;100&nbsp;&#8376;</p>
                 </div>
             </article>
             <article class="card reveal">
-                <div class="card__image"><img src="images/product-expresso.jpg" alt="Espresso cup with sugar cubes" width="280" height="222" loading="lazy"></div>
+                <div class="card__image"><img src="images/product-expresso.jpg" alt="Чашка эспрессо с кусочками сахара" width="280" height="222" loading="lazy"></div>
                 <div class="card__body">
-                    <h3 class="card__title">Espresso</h3>
-                    <p class="card__text">Short, dense and sweet, with a long aftertaste.</p>
-                    <p class="card__price">$3.20</p>
+                    <h3 class="card__title">Эспрессо</h3>
+                    <p class="card__text">Короткий, плотный и с долгим послевкусием.</p>
+                    <p class="card__price">900&nbsp;&#8376;</p>
                 </div>
             </article>
         </div>
-        <p class="center"><a href="menu.html" class="button button--ghost">Full menu</a></p>
+        <p class="center"><a href="menu.html" class="button button--ghost">Всё меню</a></p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
-        <h2 class="section__title section__title--center reveal">Why people stay</h2>
-        <p class="section__text section__text--center reveal">We do not only make coffee, we try to make the day better.</p>
+        <h2 class="section__title section__title--center reveal">Почему к нам заходят</h2>
+        <p class="section__text section__text--center reveal">Коротко о том, что для нас важно.</p>
         <div class="features">
             <article class="feature reveal">
                 <img class="feature__icon" src="icons/coffee-beans-icon.svg" alt="" width="88" height="88" loading="lazy">
-                <h3 class="feature__title">Fresh beans</h3>
-                <p class="feature__text">Roasted in the shop every other day.</p>
+                <h3 class="feature__title">Хорошие зёрна</h3>
+                <p class="feature__text">Берём у проверенных поставщиков.</p>
             </article>
             <article class="feature reveal">
                 <img class="feature__icon" src="icons/achievement-icon.svg" alt="" width="88" height="88" loading="lazy">
-                <h3 class="feature__title">Trained baristas</h3>
-                <p class="feature__text">Every cup is checked before it leaves the bar.</p>
+                <h3 class="feature__title">Работаем ночью</h3>
+                <p class="feature__text">Открыты с 18:00 до 08:00 каждый день.</p>
             </article>
             <article class="feature reveal">
                 <img class="feature__icon" src="icons/coffee-cup-icon.svg" alt="" width="88" height="88" loading="lazy">
-                <h3 class="feature__title">Your own recipe</h3>
-                <p class="feature__text">Choose size, milk and syrup on the site.</p>
+                <h3 class="feature__title">Свой рецепт</h3>
+                <p class="feature__text">Напиток собирается на сайте за минуту.</p>
             </article>
             <article class="feature reveal">
                 <img class="feature__icon" src="icons/best-price-icon.svg" alt="" width="88" height="88" loading="lazy">
-                <h3 class="feature__title">Fair prices</h3>
-                <p class="feature__text">Good coffee should not cost a fortune.</p>
+                <h3 class="feature__title">Понятные цены</h3>
+                <p class="feature__text">Стоимость видна ещё до заказа.</p>
             </article>
         </div>
     </div>
@@ -145,59 +127,50 @@
 
 <section class="promo">
     <div class="container promo__grid">
-        <div class="promo__content reveal reveal--left">
-            <h2 class="section__title">Design a cup that is only yours</h2>
-            <p class="section__text">Pick the base, milk, syrup and strength, watch the cup change and save the recipe for next time.</p>
-            <a href="builder.html" class="button">Try the builder</a>
+        <div class="promo__content reveal">
+            <h2 class="section__title">Соберите чашку под себя</h2>
+            <p class="section__text">Выберите основу, молоко и сироп, посмотрите, как меняется чашка, и сохраните рецепт, чтобы не собирать его заново.</p>
+            <a href="builder.html" class="button">Открыть конструктор</a>
         </div>
-        <img class="promo__cup" src="images/cup-of-coffee.png" alt="Paper cup of coffee" width="324" height="491" loading="lazy">
+        <img class="promo__cup" src="images/cup-of-coffee.png" alt="Бумажный стаканчик с кофе" width="324" height="491" loading="lazy">
     </div>
 </section>
 
 <section class="section">
     <div class="container">
-        <h2 class="section__title section__title--center reveal">What guests say</h2>
-        <p class="section__text section__text--center reveal">A few words from people who visit us.</p>
+        <h2 class="section__title section__title--center reveal">Отзывы</h2>
+        <p class="section__text section__text--center reveal">Что говорят те, кто уже заходил.</p>
         <div class="slider reveal" id="slider">
-            <button class="slider__arrow slider__arrow--prev" id="sliderPrev" type="button" aria-label="Previous review">&#8249;</button>
+            <button class="slider__arrow slider__arrow--prev" id="sliderPrev" type="button" aria-label="Предыдущий отзыв">&#8249;</button>
             <div class="slider__window">
                 <div class="slider__track" id="sliderTrack">
                     <figure class="review">
-                        <blockquote class="review__text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</blockquote>
-                        <figcaption class="review__author">
-                            <img src="images/jonnyThomas.jpg" alt="" width="56" height="56" loading="lazy">
-                            <span><strong>Jonny Thomas</strong><br>Project manager</span>
-                        </figcaption>
+                        <blockquote class="review__text">Зашёл после пар, взял американо и просидел до ночи, никто не торопил. Кофе горячий, не пережаренный. Не хватает только пары розеток у окна.</blockquote>
+                        <figcaption class="review__author">Владимир А.</figcaption>
                     </figure>
                     <figure class="review">
-                        <blockquote class="review__text">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</blockquote>
-                        <figcaption class="review__author">
-                            <span class="review__avatar" aria-hidden="true">A</span>
-                            <span><strong>Alex Morgan</strong><br>Designer</span>
-                        </figcaption>
+                        <blockquote class="review__text">Собрал напиток в конструкторе на сайте, на кассе назвал свой заказ, и всё сделали как я выбрал. Овсяное молоко с карамелью зашло лучше, чем я думал.</blockquote>
+                        <figcaption class="review__author">Нурасыл М.</figcaption>
                     </figure>
                     <figure class="review">
-                        <blockquote class="review__text">Sunt in culpa qui officia deserunt mollit anim id est laborum. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit.</blockquote>
-                        <figcaption class="review__author">
-                            <span class="review__avatar" aria-hidden="true">S</span>
-                            <span><strong>Sam Taylor</strong><br>Student</span>
-                        </figcaption>
+                        <blockquote class="review__text">Я работаю в ночную смену, поэтому график до восьми утра для меня находка. Беру большой латте и спокойно дотягиваю до рассвета.</blockquote>
+                        <figcaption class="review__author">Морпех П.</figcaption>
                     </figure>
                 </div>
             </div>
-            <button class="slider__arrow slider__arrow--next" id="sliderNext" type="button" aria-label="Next review">&#8250;</button>
+            <button class="slider__arrow slider__arrow--next" id="sliderNext" type="button" aria-label="Следующий отзыв">&#8250;</button>
         </div>
         <div class="slider__dots" id="sliderDots"></div>
     </div>
 </section>
 <section class="subscribe reveal">
     <div class="container subscribe__inner">
-        <h2 class="section__title">Get the latest news</h2>
-        <p class="section__text">Updates, new blends and seasonal offers once a month. No spam.</p>
+        <h2 class="section__title">Новости и акции</h2>
+        <p class="section__text">Пишем раз в месяц: новые напитки и скидки. Без лишних писем.</p>
         <form class="subscribe__form" id="subscribeForm" novalidate>
-            <label class="visually-hidden" for="subscribeEmail">Email</label>
-            <input class="input" type="email" id="subscribeEmail" name="email" placeholder="Your email" autocomplete="email">
-            <button class="button" type="submit">Subscribe</button>
+            <label class="visually-hidden" for="subscribeEmail">Электронная почта</label>
+            <input class="input" type="email" id="subscribeEmail" name="email" placeholder="Ваша почта" autocomplete="email">
+            <button class="button" type="submit">Подписаться</button>
         </form>
         <p class="form__error" id="subscribeMessage" role="status"></p>
     </div>
@@ -206,45 +179,38 @@
     <footer class="footer">
     <div class="container footer__grid">
         <div class="footer__about">
-            <a href="index.html" class="logo"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="12" ry="17" transform="rotate(35 20 20)" fill="currentColor"/><path d="M12 31C17 24 23 16 28 9" stroke="var(--bg)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="logo__text">Aroma Loft</span></a>
-            <p class="footer__text">Small roastery and coffee bar. We roast in small batches and serve every cup the same day.</p>
-            <ul class="social">
-                <li><a href="#" aria-label="Facebook"><img src="icons/facebook-icon.svg" alt="" width="24" height="24"></a></li>
-                <li><a href="#" aria-label="Instagram"><img src="icons/instagram-icon.svg" alt="" width="24" height="24"></a></li>
-                <li><a href="#" aria-label="Twitter"><img src="icons/twitter-icon.svg" alt="" width="24" height="24"></a></li>
-                <li><a href="#" aria-label="YouTube"><img src="icons/youtube-icon.svg" alt="" width="24" height="24"></a></li>
+            <a href="index.html" class="logo"><svg class="logo__mark" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="12" ry="17" transform="rotate(35 20 20)" fill="currentColor"/><path d="M12 31C17 24 23 16 28 9" stroke="var(--bg)" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span class="logo__text">pOma Bean</span></a>
+            <p class="footer__text">Кофейня для тех, кто засиживается допоздна. Можно выбрать напиток из меню или собрать свой.</p>
+        </div>
+        <div>
+            <h3 class="footer__title">Страницы</h3>
+            <ul class="footer__list">
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="builder.html">Конструктор</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
             </ul>
         </div>
         <div>
-            <h3 class="footer__title">Pages</h3>
+            <h3 class="footer__title">Как нас найти</h3>
             <ul class="footer__list">
-                <li><a href="menu.html">Menu</a></li>
-                <li><a href="builder.html">Create Your Cup</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="contacts.html">Contacts</a></li>
-            </ul>
-        </div>
-        <div>
-            <h3 class="footer__title">Visit us</h3>
-            <ul class="footer__list">
-                <li>12 Sample Street, Sample City</li>
-                <li>Every day 8:00 - 22:00</li>
-                <li><a href="tel:+10000000000">+1 000 000 00 00</a></li>
-                <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+                <li>г. Павлодар, ул. Ломова, 64, ПГУ им. Торайгырова</li>
+                <li>Ежедневно с 18:00 до 08:00</li>
+                <li><a href="tel:+77057080099">+7 705 708 00 99</a></li>
+                <li><a href="mailto:roman.litvinenko.salt@gmail.com">roman.litvinenko.salt@gmail.com</a></li>
             </ul>
         </div>
     </div>
-    <p class="footer__copy container">&copy; 2026 Aroma Loft. Educational project, all content is placeholder.</p>
+    <p class="footer__copy container">&copy; 2026 pOma Bean</p>
 </footer>
     <div class="modal" id="modal" hidden>
     <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-        <button class="modal__close" id="modalClose" type="button" aria-label="Close">&times;</button>
+        <button class="modal__close" id="modalClose" type="button" aria-label="Закрыть">&times;</button>
         <h2 class="modal__title" id="modalTitle"></h2>
         <div class="modal__body" id="modalBody"></div>
     </div>
 </div>
     <script src="js/main.js"></script>
     <script src="js/slider.js"></script>
-    <script src="js/hero.js"></script>
 </body>
 </html>

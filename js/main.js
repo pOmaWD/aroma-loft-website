@@ -80,6 +80,10 @@ if ("IntersectionObserver" in window) {
     });
 }
 
+function formatPrice(value) {
+    return value.toLocaleString("ru-RU") + " \u20b8";
+}
+
 function validEmail(value) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
 }
@@ -96,13 +100,13 @@ if (subscribeForm) {
         subscribeMessage.classList.remove("is-success");
 
         if (value === "") {
-            subscribeMessage.textContent = "Enter your email.";
+            subscribeMessage.textContent = "Введите почту.";
             subscribeEmail.classList.add("is-invalid");
         } else if (!validEmail(value)) {
-            subscribeMessage.textContent = "This email looks incorrect.";
+            subscribeMessage.textContent = "Почта указана с ошибкой.";
             subscribeEmail.classList.add("is-invalid");
         } else {
-            subscribeMessage.textContent = "Thank you! You are subscribed.";
+            subscribeMessage.textContent = "Спасибо, вы подписаны.";
             subscribeMessage.classList.add("is-success");
             subscribeEmail.classList.remove("is-invalid");
             subscribeForm.reset();
